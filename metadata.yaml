@@ -5,7 +5,7 @@
 
 # --- Identificação do Trabalho ---
 titulo: "Assistente de Observabilidade Sociotécnica"
-subtitulo: "Apoio ao diagnóstico da importação de corpora no CorText Manager com RAG e Análise de Logs" 
+subtitulo: "Apoio ao diagnóstico da importação de *corpora* no CorText Manager com RAG e Análise de *Logs*" 
 autor: "Wellington Miguel de Jesus Silva"
 autor_referencia: "SILVA, W. M. de J. S."
 titulo_en: "Sociotechnical Observability Assistant"
@@ -67,13 +67,12 @@ agradecimentos: |
 
 epigrafe:
   texto: |
-    Irmão, você não percebeu que você é o único representante do seu sonho na face da Terra?
-    Se isso não fizer você correr, chapa, eu não sei o que vai.
-  autor: "Leandro Roque de Oliveira (Emicida)"
+    Em duas ocasiões me perguntaram: --- `Diga-me, Sr. Babbage, se o senhor colocar na máquina os números errados, sairão as respostas certas?' [...] Não consigo compreender direito o tipo de confusão de ideias capaz de provocar uma pergunta dessas.
+  autor: "Charles Babbage (1864)"
 
 # --- Resumo em Língua Vernácula (Português) ---
 resumo: |
-  Este trabalho propõe o desenvolvimento de um Assistente de Observabilidade Sociotécnica para o CorText Manager, uma plataforma consolidada de análise de dados para as ciências sociais e humanidades. Diante da extrema heterogeneidade das bases documentais externas submetidas pelos usuários, a etapa inicial de importação e padronização (Data Parsing) impõe desafios naturais de estruturação. Para preservar a estabilidade do ambiente compartilhado e a usabilidade para pesquisadores sem formação em programação, o sistema encapsula rotinas de tratamento de exceções e validação, operando funcionalmente como uma "caixa preta" latouriana. Contudo, quando arquivos brutos apresentam anomalias severas de formatação ou codificação, esse encapsulamento protetor dificulta o autodiagnóstico pelo usuário, gerando alta demanda de suporte manual à equipe mantenedora. Para mitigar essa fricção de dados sem alterar a arquitetura nativa da plataforma, propõe-se uma ferramenta auxiliar baseada em Qualidade de Dados (Data Profiling) e Recuperação Aumentada por Geração (RAG) executada localmente. O assistente atua de forma preventiva e reativa, inspecionando inconsistências estruturais nos arquivos antes da submissão e traduzindo registros técnicos de execução em orientações metodológicas acionáveis, ancoradas na documentação oficial e nas resoluções históricas da própria equipe no fórum. A auditoria censitária do fórum demonstra que dúvidas associadas à preparação e ingestão de dados motivam 66,4% dos chamados. Conclui-se que o assistente promove uma mediação transparente dessa infraestrutura, fortalecendo a autonomia diagnóstica do pesquisador e colaborando para desonerar o suporte técnico da plataforma.
+  Este trabalho propõe a concepção, o desenvolvimento, a documentação e a avaliação de um sistema de Assistente de Observabilidade Sociotécnica para o CorText Manager, uma plataforma científica pública e de código aberto (*open-source*) concebida na França no âmbito do laboratório LISIS para apoiar pesquisas nas ciências sociais e humanidades. Diante do elevado volume e da extrema heterogeneidade estrutural das bases documentais externas submetidas pelos pesquisadores, a etapa inicial de importação e padronização (*Data Parsing*) impõe severos desafios técnicos. Para preservar a estabilidade do servidor compartilhado e a usabilidade para usuários sem formação em computação, a plataforma encapsula rotinas defensivas de tratamento de exceções, operando funcionalmente como uma "caixa preta" latouriana. Contudo, quando arquivos brutos apresentam anomalias de formatação ou codificação, esse encapsulamento dificulta o autodiagnóstico, resultando em perdas silenciosas de dados e alta dependência da equipe mantenedora. Como solução positiva e complementar, entrega-se uma aplicação auxiliar executada localmente que preserva a arquitetura nativa do sistema, integrando inspeção preventiva de Qualidade de Dados (*Data Profiling*) e Recuperação Aumentada por Geração (RAG) orquestrada via Ollama. O software audita inconsistências estruturais nos arquivos antes do envio, verifica a integridade do banco relacional SQLite resultante e traduz registros técnicos (*logs* e *tracebacks*) em orientações metodológicas acionáveis, ancoradas na documentação oficial e nas resoluções históricas do fórum. A auditoria censitária do fórum de suporte (2014 a 2026, 298 tópicos) comprova que problemas vinculados ao *Data Parsing* motivam 66,4% da demanda total e exigem intervenção manual da equipe em 81,0% dos chamados diretos. A validação experimental estrutura-se mediante Injeção Controlada de Falhas (*Fault Injection*) e Teste A/B, visando promover transparência epistemológica e fortalecer a autonomia diagnóstica do pesquisador.
 palavras_chave:
   - CorText Manager
   - Observabilidade Sociotécnica
@@ -83,7 +82,7 @@ palavras_chave:
 
 # --- Resumo em Língua Estrangeira (Inglês) ---
 abstract: |
-  This work proposes the development of a Sociotechnical Observability Assistant for CorText Manager, a consolidated data analysis platform for the social sciences and humanities. Given the extreme heterogeneity of external documentary databases submitted by users, the initial stage of data importation and standardization (Data Parsing) poses natural structuring challenges. To preserve the stability of the shared environment and usability for researchers without a programming background, the system encapsulates exception handling and validation routines, functionally operating as a Latourian "black box". However, when raw files present severe formatting or encoding anomalies, this protective encapsulation hinders self-diagnosis by the user, generating a high demand for manual support from the maintaining team. To mitigate this data friction without altering the platform's native architecture, an auxiliary tool based on Data Quality (Data Profiling) and locally executed Retrieval-Augmented Generation (RAG) is proposed. The assistant acts preventively and reactively, inspecting structural inconsistencies in files prior to submission and translating technical execution logs into actionable methodological guidance, anchored in the official documentation and the team's historical resolutions on the forum. A census audit of the support forum demonstrates that questions associated with data preparation and ingestion motivate 66.4% of tickets. It is concluded that the assistant promotes a transparent mediation of this infrastructure, strengthening the researcher's diagnostic autonomy and collaborating to relieve the platform's technical support.
+  This work proposes the conception, development, documentation, and evaluation of a Sociotechnical Observability Assistant system for CorText Manager, a public open-source scientific platform developed in France within the LISIS laboratory to support research in the social sciences and humanities. Given the high volume and extreme structural heterogeneity of external documentary databases submitted by researchers, the initial stage of data importation and standardization (Data Parsing) poses severe technical challenges. To preserve the stability of the shared server and usability for users without a computing background, the platform encapsulates defensive exception-handling routines, functionally operating as a Latourian "black box". However, when raw files present formatting or encoding anomalies, this encapsulation hinders self-diagnosis, resulting in silent data losses and high dependence on the maintaining team. As a positive and complementary solution, a locally executed auxiliary application is delivered that preserves the platform's native architecture by integrating preventive Data Quality inspection (Data Profiling) and locally orchestrated Retrieval-Augmented Generation (RAG) via Ollama. The software audits structural inconsistencies in files prior to submission, verifies the integrity of the resulting SQLite relational database, and translates technical execution records (logs and tracebacks) into actionable methodological guidance, anchored in the official documentation and historical forum resolutions. A census audit of the support forum (2014 to 2026, 298 topics) demonstrates that issues linked to Data Parsing motivate 66.4% of total demand and require manual team intervention in 81.0% of direct tickets. Experimental validation is structured through controlled Fault Injection and A/B Testing, aiming to foster epistemological transparency and strengthen the researcher's diagnostic autonomy.
 keywords:
   - CorText Manager
   - Sociotechnical Observability
@@ -100,27 +99,30 @@ listas:
 # Lista de Siglas e Abreviaturas (ordenada alfabeticamente pelo compilador)
 siglas:
   ABNT: "Associação Brasileira de Normas Técnicas"
-  API: "Application Programming Interface (Interface de Programação de Aplicações)"
-  CSV: "Comma-Separated Values (Valores Separados por Vírgula)"
+  API: "*Application Programming Interface* (Interface de Programação de Aplicações)"
+  CNRS: "*Centre National de la Recherche Scientifique* (Centro Nacional de Pesquisa Científica da França)"
+  CSV: "*Comma-Separated Values* (Valores Separados por Vírgula)"
   EDUFBA: "Editora da Universidade Federal da Bahia"
-  ETL: "Extract, Transform, Load (Extração, Transformação e Carga)"
-  GIGO: "Garbage In, Garbage Out"
-  HTML: "HyperText Markup Language (Linguagem de Marcação de Hipertexto)"
+  ETL: "*Extract, Transform, Load* (Extração, Transformação e Carga)"
+  GIGO: "*Garbage In, Garbage Out*"
+  HTML: "*HyperText Markup Language* (Linguagem de Marcação de Hipertexto)"
   IA: "Inteligência Artificial"
   IHC: "Interação Humano-Computador"
-  ISI: "Institute for Scientific Information"
-  JSON: "JavaScript Object Notation"
-  LLM: "Large Language Model (Modelo de Linguagem de Grande Escala)"
+  INRAE: "*Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement*"
+  ISI: "*Institute for Scientific Information*"
+  JSON: "*JavaScript Object Notation*"
+  LISIS: "*Laboratoire Interdisciplinaire Sciences Innovations Sociétés*"
+  LLM: "*Large Language Model* (Modelo de Linguagem de Grande Escala)"
   NBR: "Norma Brasileira Regulamentadora"
-  PDF: "Portable Document Format"
-  RAG: "Retrieval-Augmented Generation (Recuperação Aumentada por Geração)"
+  PDF: "*Portable Document Format*"
+  RAG: "*Retrieval-Augmented Generation* (Recuperação Aumentada por Geração)"
   RF: "Requisito Funcional"
-  RIS: "Research Information Systems"
+  RIS: "*Research Information Systems*"
   RNF: "Requisito Não Funcional"
-  SQL: "Structured Query Language (Linguagem de Consulta Estruturada)"
-  STS: "Science and Technology Studies (Estudos de Ciência e Tecnologia)"
+  SQL: "*Structured Query Language* (Linguagem de Consulta Estruturada)"
+  STS: "*Science and Technology Studies* (Estudos de Ciência e Tecnologia)"
   TCC: "Trabalho de Conclusão de Curso"
   UFBA: "Universidade Federal da Bahia"
-  UTF-8: "8-bit Unicode Transformation Format"
-  WOS: "Web of Science"
-  XML: "eXtensible Markup Language"
+  UTF-8: "*8-bit Unicode Transformation Format*"
+  WOS: "*Web of Science*"
+  XML: "*eXtensible Markup Language*"

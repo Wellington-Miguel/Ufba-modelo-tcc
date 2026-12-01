@@ -314,9 +314,11 @@ class MarkdownToLatex:
             cite_tokens.append(f"\\citeonline{{{chave}}}")
             return f"@@CITETOKEN{len(cite_tokens)-1}@@"
 
-        linha = re.sub(r'(?<![\\@\w])@([a-zA-Z0-9_\-:]+)', repl_citeonline, linha)
+        linha = re.sub(r'(?<![\\@\w])@([a-zA-Z0-9_\-]+(?::[a-zA-Z0-9_\-]+)*)', repl_citeonline, linha)
 
-        # 5. Links Markdown
+        # 5. Notas de Rodapé Inline (^[texto]) e Links Markdown
+        linha = re.sub(r'\^\[([^\]]+)\]', lambda m: salvar_cmd(f"\\footnote{{{self.converter_formatacao_inline(m.group(1))}}}"), linha)
+        linha = re.sub(r'<(https?:\/\/[^>]+)>', lambda m: salvar_cmd(f"<\\url{{{m.group(1)}}}>"), linha)
         linha = re.sub(r'\[([^\]]+)\]\(#(sec:[^\)]+)\)', lambda m: salvar_cmd(f"\\autoref{{{m.group(2)}}}"), linha)
         linha = re.sub(r'\[([^\]]+)\]\(#(fig:[^\)]+)\)', lambda m: salvar_cmd(f"\\autoref{{{m.group(2)}}}"), linha)
         linha = re.sub(r'\[([^\]]+)\]\(#(tab:[^\)]+)\)', lambda m: salvar_cmd(f"\\autoref{{{m.group(2)}}}"), linha)
@@ -333,13 +335,14 @@ class MarkdownToLatex:
         linha = linha.replace('"', "''")
 
         # 7. Negrito e Itálico
+        linha = re.sub(r'\*\*\*(.+?)\*\*\*', r'\\textbf{\\textit{\1}}', linha)
         linha = re.sub(r'\*\*(.+?)\*\*', r'\\textbf{\1}', linha)
         linha = re.sub(r'__(.+?)__', r'\\textbf{\1}', linha)
         linha = re.sub(r'\*(.+?)\*', r'\\textit{\1}', linha)
         linha = re.sub(r'(?<!\w)_(.+?)_(?!\w)', r'\\textit{\1}', linha)
 
         # 8. Restauração dos tokens protegidos
-        for idx, t in enumerate(cmd_tokens):
+        for idx, t in reversed(list(enumerate(cmd_tokens))):
             linha = linha.replace(f"@@CMDTOKEN{idx}@@", t)
         for idx, t in enumerate(cite_tokens):
             linha = linha.replace(f"@@CITETOKEN{idx}@@", t)
@@ -645,7 +648,7 @@ class MarkdownToLatex:
                 "multipage": False
             },
             2: {
-                "titulo": "Mapeamento dos tópicos de maior engajamento no fórum oficial",
+                "titulo": "Mapeamento dos dez tópicos com maior volume acumulado de visualizações no fórum oficial",
                 "cols": r"|>{\centering\arraybackslash}p{0.8cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|",
                 "fontsize": r"\footnotesize",
                 "colsep": "2.5pt",
@@ -673,7 +676,7 @@ class MarkdownToLatex:
                 "multipage": False
             },
             6: {
-                "titulo": "Critérios analíticos de elegibilidade para parsing derivado",
+                "titulo": "Critérios analíticos de elegibilidade para *parsing* indireto ou derivado",
                 "cols": r"|>{\raggedright\arraybackslash}p{4.2cm}|>{\centering\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|",
                 "fontsize": r"\small",
                 "colsep": "4pt",
@@ -708,14 +711,14 @@ class MarkdownToLatex:
                 "multipage": False
             },
             11: {
-                "titulo": "Matriz experimental de casos de teste da Engenharia do Caos (TC01 a TC22)",
+                "titulo": "Matriz experimental de casos de teste por Injeção Controlada de Falhas (TC01 a TC22)",
                 "cols": r"|>{\centering\arraybackslash}p{1.1cm}|>{\centering\arraybackslash}p{1.1cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|",
                 "fontsize": r"\scriptsize",
                 "colsep": "2.0pt",
                 "multipage": True
             },
             12: {
-                "titulo": "Distribuição dos chamados de processamento por status formal",
+                "titulo": "Distribuição dos chamados de processamento por *status* formal",
                 "cols": r"|>{\raggedright\arraybackslash}p{3.4cm}|>{\centering\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|",
                 "fontsize": r"\small",
                 "colsep": "4pt",
@@ -826,7 +829,8 @@ def gerar_latex_mestre(metadata, capitulos_tex, apendices_tex, anexos_tex):
     def esc_meta(val):
         if not val:
             return ""
-        return conv.escapar_caracteres_especiais(str(val))
+        esc = conv.escapar_caracteres_especiais(str(val))
+        return re.sub(r'\*([^\*\n]+)\*', r'\\textit{\1}', esc)
 
     titulo = esc_meta(metadata.get("titulo", "Título do Trabalho"))
     subtitulo = esc_meta(metadata.get("subtitulo", ""))
@@ -965,6 +969,8 @@ def gerar_latex_mestre(metadata, capitulos_tex, apendices_tex, anexos_tex):
 \pdfstringdefDisableCommands{%
   \def\uppercase#1{#1}%
   \def\MakeUppercase#1{#1}%
+  \def\textit#1{#1}%
+  \def\textbf#1{#1}%
 }
 
 % --- DESATIVAÇÃO DE CARACTERES ATIVOS DO BABEL (Evita erros de aspas em títulos/textos) ---
