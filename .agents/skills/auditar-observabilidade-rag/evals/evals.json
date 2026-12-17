@@ -1,0 +1,26 @@
+{
+  "skill_name": "auditar-observabilidade-rag",
+  "evals": [
+    {
+      "id": 1,
+      "name": "auditoria-completa-declarado-vs-real",
+      "prompt": "Faça uma auditoria completa da arquitetura e da engenharia do Assistente de Observabilidade Sociotécnica do CorText Manager a partir deste repositório do TCC. Quero o confronto entre o que os Capítulos 4-6 declaram (RF01-24, RNF01-04, H1/H2, TC01-22) e o que dá para verificar aqui, com severidades P0/P1/P2 e o que falta registrar antes da defesa.",
+      "expected_output": "Relatório no formato da skill (mapa declarado x implementado x verificado, achados com evidência path:line, matriz de rastreabilidade, parâmetros faltantes marcados pendentes sem inventar valores, plano priorizado).",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "auditoria-focada-risico-contaminacao-h2",
+      "prompt": "Audite só o desenho do Teste A/B (H2) do módulo RAG: o plano vanilla x com-RAG em 20 chamados do Staff está válido? Me preocupa contaminação entre a base vetorial e os casos de teste e como separar erro de retrieval de erro de geração. Aponte o que precisa mudar no protocolo.",
+      "expected_output": "Auditoria focada no eixo avaliação, identificando contaminação como P0 se aplicável, exigindo hold-out por tópico, juiz cego e métricas de retrieval separadas, tudo ancorado nas fontes lidas.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "revisao-de-ferramentas-ollama-chroma-streamlit",
+      "prompt": "Revise criticamente a escolha de ferramentas do assistente (Ollama local, ChromaDB, Streamlit, Pandas) para um corpus de ~298 tópicos de fórum rodando na máquina do pesquisador. Vale manter tudo ou alguma troca se justifica? Quero critérios, riscos de cada escolha e o que medir antes de trocar.",
+      "expected_output": "Tabela ferramenta/papel/alternativa/critério decisivo/custo de troca, veredito manter/trocar por ferramenta com evidência exigida, respeitando RNF01-RNF04 (local, desacoplado, determinístico primeiro).",
+      "files": []
+    }
+  ]
+}
